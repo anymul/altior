@@ -1,5 +1,4 @@
 import React from 'react';
-import img from '../../legacy_site/img.jpeg'; // Ensure this image exists or use a placeholder
 
 export default function Home() {
     return (
