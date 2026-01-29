@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/* Shared Styles */
+/* Hide scrollbar */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+/* Menu Overlay Animation - Slide Down */
+.menu-overlay {
+  transform: translateY(-100%);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Handled via React class conditional, but keeping this utility */
+.menu-open-active {
+  transform: translateY(0);
+}
+
+/* Button transition for open state */
+/* We will handle this in component logic with tailwind classes too, but legacy sup: */
+.hamburger-line {
+  transition: all 0.3s ease;
+}
+
+/* Tech Grid BG */
+.tech-grid {
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Hover Compare Logic (AMR Page) */
+.variant-card {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  flex: 1;
+  opacity: 0.6;
+  filter: grayscale(100%);
+}
+
+.variant-card:hover {
+  flex: 2;
+  opacity: 1;
+  filter: grayscale(0%);
+  background-color: #0f172a;
+}
+
+.compare-container:hover .variant-card:not(:hover) {
+  opacity: 0.3;
+}
+
+/* Fade In Panel Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+.fade-in-panel {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Home Page Text Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up-delay {
+  opacity: 0;
+  animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
