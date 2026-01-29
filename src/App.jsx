@@ -12,6 +12,8 @@ import Careers from './pages/Careers';
 import Updates from './pages/Updates';
 import Customers from './pages/Customers';
 import Investor from './pages/Investor';
+// Import the new 404 page
+import NotFound from './pages/NotFound';
 
 function App() {
   return (
@@ -30,6 +32,9 @@ function App() {
           <Route path="updates" element={<Updates />} />
           <Route path="customers" element={<Customers />} />
         </Route>
+        
+        {/* Catch-all route for 404 errors */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
   );
