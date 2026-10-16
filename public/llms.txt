@@ -1,0 +1,31 @@
+# Altior Studios
+
+> Altior Studios is a deep tech company currently specializing in robotics. It builds autonomous service robots for hotels and restaurants in India. The Steward series carries food, drinks and room-service orders. The Bellman's Cart series carries guest luggage. Robots are managed together on NETRA (Network Engine for Telemetry and Robotic Administration), our robot management platform. Based at IIT Gandhinagar Research Park, Gandhinagar, Gujarat, India. Established 2026.
+
+## Pages
+
+- [Home](https://thealtiorstudio.com/): What the robots do, how they help hotel and restaurant owners, typical payback of 9 to 11 months, frequently asked questions and the demo request form.
+- [About us](https://thealtiorstudio.com/about): Our mission and what we stand for, and the co-founders: Malhar Karade (CEO) and Anmol Kumar (CDO).
+- [Robots and specs](https://thealtiorstudio.com/amr): All five robots with capacity, battery life, screen and features, a comparison table, the NETRA management platform and FAQs. Quotes on request.
+- [Vision and mission](https://thealtiorstudio.com/vision-mission): Our purpose, principles and roadmap.
+- [Safety and ethics](https://thealtiorstudio.com/ethics): How the robots stay safe around people.
+- [Customers](https://thealtiorstudio.com/customers): The kinds of property the robots are built for.
+- [Awards and recognition](https://thealtiorstudio.com/updates): NIDHI PRAYAS Grant (2025), the Bharat Innovates bootcamp at IIT Bombay (2026) and membership of NVIDIA Inception.
+- [Careers](https://thealtiorstudio.com/careers): How we work and who we hire.
+- [Contact](https://thealtiorstudio.com/contact): Email and address.
+
+## Robots
+
+- Steward Mini: carries 15-20 kg, 8-10 hours battery. Family resorts and quick errands.
+- Steward Core: carries 30-40 kg, 12-14 hours battery. High-volume dining and room service.
+- Steward Ultra: carries 55-65 kg, about 22 hours battery. Multi-floor luxury hotels and banquets.
+- Bellman Prime: carries 150 kg, 8-10 hours battery. Boutique and business hotels (luggage).
+- Bellman Elite: carries 450 kg, 12-16 hours battery. Luxury resorts and convention properties (luggage).
+
+Pricing is by quote. Use the demo form on the home page or the quote request on the robots page.
+
+## Contact
+
+- Email: contact@thealtiorstudio.com
+- LinkedIn: https://www.linkedin.com/company/thealtiorstudios
+- Address: 302, IIEC IIT Gandhinagar, Research Park, IIT Gandhinagar, Gandhinagar, India

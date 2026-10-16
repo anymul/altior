@@ -1,42 +1,38 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import RootLayout from './layouts/RootLayout';
+import { Routes, Route } from 'react-router-dom';
+
+import SapiensLayout from './layouts/SapiensLayout';
+import NotFound from './pages/NotFound';
+
 import Home from './pages/Home';
+import About from './pages/About';
 import AMR from './pages/AMR';
-import ComingSoon from './pages/ComingSoon';
-import Contact from './pages/Contact';
-import Solutions from './pages/Solutions';
 import VisionMission from './pages/VisionMission';
 import Ethics from './pages/Ethics';
 import Careers from './pages/Careers';
 import Updates from './pages/Updates';
 import Customers from './pages/Customers';
-import Investor from './pages/Investor';
-// Import the new 404 page
-import NotFound from './pages/NotFound';
+import Contact from './pages/Contact';
+import ComingSoon from './pages/ComingSoon';
 
+// The router lives in main.jsx (browser) and entry-server.jsx (build-time prerender).
 function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<RootLayout />}>
-          <Route index element={<Home />} />
-          <Route path="amr" element={<AMR />} />
-          <Route path="coming-soon" element={<ComingSoon />} />
-          <Route path="contact" element={<Contact />} />
-          <Route path="investors" element={<Investor />} />
-          <Route path="solutions" element={<Solutions />} />
-          <Route path="vision-mission" element={<VisionMission />} />
-          <Route path="ethics" element={<Ethics />} />
-          <Route path="careers" element={<Careers />} />
-          <Route path="updates" element={<Updates />} />
-          <Route path="customers" element={<Customers />} />
-        </Route>
-        
-        {/* Catch-all route for 404 errors */}
+    <Routes>
+      <Route path="/" element={<SapiensLayout />}>
+        <Route index element={<Home />} />
+        <Route path="about" element={<About />} />
+        <Route path="amr" element={<AMR />} />
+        <Route path="vision-mission" element={<VisionMission />} />
+        <Route path="ethics" element={<Ethics />} />
+        <Route path="careers" element={<Careers />} />
+        <Route path="updates" element={<Updates />} />
+        <Route path="customers" element={<Customers />} />
+        <Route path="contact" element={<Contact />} />
+        <Route path="coming-soon" element={<ComingSoon />} />
         <Route path="*" element={<NotFound />} />
-      </Routes>
-    </Router>
+      </Route>
+    </Routes>
   );
 }
 

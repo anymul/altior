@@ -1,70 +1,72 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useFormSubmit, FALLBACK_EMAIL } from '../lib/web3forms';
+import '../styles/home.css';
+import '../styles/pages.css';
 
-const Contact = () => {
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        alert('Transmission Received. Standby for Acknowledge.');
-    };
+export default function Contact() {
+    const [form, setForm] = useState({ name: '', email: '', message: '' });
+    const message = useFormSubmit('contact');
+
+    const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+    const handleSubmit = (e) => message.submit(e, () => ({
+        subject: `Website message from ${form.name}`,
+        replyTo: form.email,
+        fields: { name: form.name, message: form.message },
+    }));
 
     return (
-        <main className="w-full flex flex-col lg:flex-row min-h-screen pt-20">
-            {/* Left: Info & Locations */}
-            <div className="lg:w-1/2 bg-black border-r border-slate-800 p-8 md:p-20 pt-10 lg:pt-32 flex flex-col">
-                <h1 className="text-6xl md:text-7xl font-bold tracking-tighter mb-8 text-white">
-                    Contact<br />Access<span className="text-sky-600">.</span>
-                </h1>
-                <p className="text-slate-400 text-lg mb-16 max-w-md">
-                    Initiate a secure handshake protocol with our team. We are ready to integrate.
+        <div className="hm pg-contact">
+            <section className="pg-contact-side">
+                <h1>Talk to our team.</h1>
+                <p className="hm-lede">
+                    Tell us about your business and we will help you work out which robot fits where.
                 </p>
-
-                <div className="space-y-12 mt-auto">
+                <dl className="pg-contact-facts">
                     <div>
-                        <div className="text-sky-500 font-mono text-xs mb-2">HEADQUARTERS</div>
-                        <div className="text-white text-xl font-bold">Gandhinagar, India</div>
-                        <div className="text-slate-500">302, IIEC IIT Gandhinagar, Research Park, IIT Gandhinagar</div>
+                        <dt>Email</dt>
+                        <dd><a href={`mailto:${FALLBACK_EMAIL}`}>{FALLBACK_EMAIL}</a></dd>
                     </div>
-
-                </div>
-            </div>
-
-            {/* Right: Contact Form */}
-            <div className="lg:w-1/2 bg-zinc-900/50 p-8 md:p-20 pt-10 lg:pt-32 flex flex-col justify-center">
-                <form className="max-w-md w-full mx-auto space-y-8"
-                    onSubmit={handleSubmit}>
-
-                    <div className="group relative">
-                        <label
-                            className="block text-slate-500 text-xs font-mono mb-2 group-focus-within:text-sky-500 transition">IDENTITY</label>
-                        <input type="text" placeholder="Full Name"
-                            className="w-full bg-black border-b border-slate-700 text-white p-4 outline-none focus:border-sky-500 transition placeholder-slate-700 text-lg" />
+                    <div>
+                        <dt>Headquarters</dt>
+                        <dd>
+                            302, IIEC IIT Gandhinagar,<br />
+                            Research Park, IIT Gandhinagar,<br />
+                            Gandhinagar, India
+                        </dd>
                     </div>
+                </dl>
+            </section>
 
-                    <div className="group relative">
-                        <label
-                            className="block text-slate-500 text-xs font-mono mb-2 group-focus-within:text-sky-500 transition">SIGNAL_SOURCE</label>
-                        <input type="email" placeholder="Email Address"
-                            className="w-full bg-black border-b border-slate-700 text-white p-4 outline-none focus:border-sky-500 transition placeholder-slate-700 text-lg" />
+            <section className="pg-contact-main">
+                <form className="pg-form" onSubmit={handleSubmit}>
+                    <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" style={{ display: 'none' }} aria-hidden="true" />
+                    <h2>Send us a message</h2>
+                    <div className="hm-field">
+                        <label htmlFor="contact-name">Full name</label>
+                        <input id="contact-name" name="name" type="text" autoComplete="name" value={form.name} onChange={handleChange} required />
                     </div>
-
-                    <div className="group relative">
-                        <label
-                            className="block text-slate-500 text-xs font-mono mb-2 group-focus-within:text-sky-500 transition">TRANSMISSION</label>
-                        <textarea rows="4" placeholder="How can we assist?"
-                            className="w-full bg-black border-b border-slate-700 text-white p-4 outline-none focus:border-sky-500 transition placeholder-slate-700 text-lg resize-none"></textarea>
+                    <div className="hm-field">
+                        <label htmlFor="contact-email">Work email</label>
+                        <input id="contact-email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} required />
                     </div>
-
-                    <button type="submit"
-                        className="group relative inline-flex items-center gap-4 px-8 py-4 bg-white text-black font-bold font-mono hover:bg-sky-500 hover:text-white transition w-full justify-center mt-8 overflow-hidden">
-                        <span className="relative z-10">INITIATE UPLINK</span>
-                        <div
-                            className="absolute inset-0 bg-sky-600 transform translate-x-full group-hover:translate-x-0 transition-transform duration-300">
-                        </div>
+                    <div className="hm-field">
+                        <label htmlFor="contact-message">How can we help?</label>
+                        <textarea id="contact-message" name="message" rows="5" value={form.message} onChange={handleChange} required />
+                    </div>
+                    <button type="submit" className="hm-btn hm-btn-ink" disabled={message.status === 'sending' || message.status === 'sent'}>
+                        {message.status === 'sending' ? 'Sending…' : message.status === 'sent' ? 'Message sent' : 'Send message'}
                     </button>
-
+                    {message.status === 'sent' && (
+                        <p className="hm-sent" role="status">Thanks, {form.name.split(' ')[0]}. Your message has been sent and we will reply to {form.email}.</p>
+                    )}
+                    {message.status === 'error' && (
+                        <p className="hm-sent hm-error" role="alert">
+                            Something went wrong and your message was not sent. Please try again, or email {FALLBACK_EMAIL}.
+                        </p>
+                    )}
                 </form>
-            </div>
-        </main>
+            </section>
+        </div>
     );
-};
-
-export default Contact;
+}

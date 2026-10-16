@@ -1,0 +1,31 @@
+/* Shared design tokens for the Altior Sapiens Studio chrome (navbar, footer, home page).
+   Only variables live here, so inner pages keep their own look until they are migrated. */
+.sapiens-root {
+  /* Surfaces */
+  --ink: #0c2420;
+  --ink-2: #123631;
+  --ink-3: #1b4a43;
+  --ink-deep: #081a17;
+  --marble: #edefea;
+  --marble-2: #e0e4dd;
+  --paper: #f8f9f6;
+
+  /* Text */
+  --text: #11231f;
+  --text-muted: #4a5e58;
+  --on-ink: #edefea;
+  --on-ink-muted: rgba(237, 239, 234, 0.72);
+  --line-on-ink: rgba(237, 239, 234, 0.14);
+  --line-on-marble: rgba(17, 35, 31, 0.14);
+
+  /* Accents: marigold for actions, cyan only for the robots' own LED glow */
+  --accent: #f5b02e;
+  --accent-strong: #ffc456;
+  --led: #5bd6f5;
+
+  /* Type */
+  --font-display: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk', system-ui, sans-serif;
+  --sh-font-display: var(--font-display);
+  --sh-font-body: var(--font-body);
+}

@@ -1,29 +1,75 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import '../styles/home.css';
+import '../styles/pages.css';
 
-const Customers = () => {
+const TYPES = [
+    {
+        title: 'Hotels',
+        desc: 'Room service, banquet food and guest luggage moved between floors without tying up your team.',
+        robots: [['Steward Ultra', '/amr'], ['Bellman Prime', '/amr']],
+    },
+    {
+        title: 'Restaurants and banquet halls',
+        desc: 'Heavy trays out, dirty plates back, on every shift and without back pain.',
+        robots: [['Steward Core', '/amr'], ['Steward Mini', '/amr']],
+    },
+    {
+        title: 'Resorts and convention centers',
+        desc: 'Long distances, heavy loads and large events handled by robots built for scale.',
+        robots: [['Bellman Elite', '/amr'], ['Steward Ultra', '/amr']],
+    },
+];
+
+export default function Customers() {
     return (
-        <main className="w-full flex flex-col items-center justify-center min-h-screen relative z-10 pt-32 pb-20">
-
-            {/* Background Ambience */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-slate-900/10 rounded-full blur-[120px] pointer-events-none"></div>
-
-            {/* Header */}
-            <div className="max-w-7xl mx-auto px-8 w-full text-center relative z-20">
-                <div
-                    className="inline-flex items-center gap-2 border border-slate-700 bg-slate-800/50 px-3 py-1 mb-8 rounded-sm">
-                    <span className="w-2 h-2 bg-slate-400 rounded-full"></span>
-                    <span className="font-mono text-slate-400 text-xs tracking-widest">PARTNERSHIPS</span>
+        <div className="hm">
+            <section className="pg-hero">
+                <div className="hm-wrap">
+                    <h1>Be one of our first customers.</h1>
+                    <p className="hm-lede">
+                        We are working with hotels and restaurants on early deployments. Book a demo to see what a Steward or Bellman robot would do on your floor.
+                    </p>
+                    <div className="hm-actions">
+                        <Link to="/contact" className="hm-btn hm-btn-primary">Book a demo</Link>
+                        <Link to="/amr" className="hm-btn hm-btn-ghost">See the robots</Link>
+                    </div>
                 </div>
-                <h1 className="text-6xl md:text-8xl font-bold tracking-tighter mb-8 text-white">
-                    Trusted by<br />Industry Giants<span className="text-sky-600">.</span>
-                </h1>
-                <p className="text-slate-400 text-xl font-light leading-relaxed max-w-2xl mx-auto">
-                    Powering the logistics backbone of the world's most demanding infrastructure.
-                </p>
-            </div>
+            </section>
 
-        </main>
+            <section className="hm-section">
+                <div className="hm-wrap">
+                    <h2 className="hm-h2">Who our robots are built for.</h2>
+                    <div className="pg-types">
+                        {TYPES.map((t) => (
+                            <div key={t.title}>
+                                <h3>{t.title}</h3>
+                                <p>{t.desc}</p>
+                                <p>
+                                    {t.robots.map(([name, to], i) => (
+                                        <React.Fragment key={name}>
+                                            {i > 0 && ', '}
+                                            <Link to={to}>{name}</Link>
+                                        </React.Fragment>
+                                    ))}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            <section className="hm-section hm-on-ink">
+                <div className="hm-wrap pg-split even">
+                    <h2 className="hm-h2">See the savings before you commit.</h2>
+                    <div style={{ display: 'grid', gap: '1.5rem', justifyItems: 'start' }}>
+                        <p className="hm-lede">
+                            Use the savings calculator on the home page to estimate how quickly a robot pays for itself in your property.
+                        </p>
+                        <Link to="/" className="hm-btn hm-btn-primary">Open the calculator</Link>
+                    </div>
+                </div>
+            </section>
+        </div>
     );
-};
-
-export default Customers;
+}

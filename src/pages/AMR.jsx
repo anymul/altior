@@ -1,107 +1,330 @@
-import React, { useState } from 'react';
-import ConfiguratorModal from '../components/ConfiguratorModal';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import EnquiryModal from '../components/shared/EnquiryModal';
+import { ALL_ROBOTS, STEWARD_LIST, BELLMAN_LIST, AMR_FAQ } from '../data/robots';
+import FAQ from '../components/shared/FAQ';
+import '../styles/home.css';
+import '../styles/amr.css';
 
-export default function AMR() {
-    const [configOpen, setConfigOpen] = useState(false);
-    const [selectedModel, setSelectedModel] = useState('Vector');
+const FLEET_POINTS = [
+    'See where every robot is on a live floor map.',
+    'Check battery, charging status and the task each robot is on.',
+    'Manage Steward and Bellman robots together in one place.',
+];
 
-    const openConfigurator = (model) => {
-        setSelectedModel(model);
-        setConfigOpen(true);
+function Check() {
+    return (
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10.5l4 4 8-9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+    );
+}
+
+const STEP_VH = 85; // scroll distance per robot, in viewport heights
+
+function scrollToStep(outerEl, index, count) {
+    if (!outerEl) return;
+    const total = outerEl.offsetHeight - window.innerHeight;
+    const top = outerEl.getBoundingClientRect().top + window.scrollY + total * ((index + 0.5) / count);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+}
+
+const SERIES_COPY = {
+    Steward: {
+        title: 'The Steward Series',
+        lede: 'Three sizes for serving food, drinks and room-service orders.',
+    },
+    Bellman: {
+        title: 'The Bellman\u2019s Cart Series',
+        lede: 'Two carts for moving guest luggage across your property.',
+    },
+};
+
+function RobotShowcase({ outerRef, onQuote }) {
+    const tabRefs = useRef([]);
+    const [progress, setProgress] = useState(0);
+    const count = ALL_ROBOTS.length;
+    const active = Math.min(count - 1, Math.floor(progress * count));
+    const robot = ALL_ROBOTS[active];
+    const series = SERIES_COPY[robot.family];
+
+    useEffect(() => {
+        let frame = 0;
+        const update = () => {
+            frame = 0;
+            const el = outerRef.current;
+            if (!el) return;
+            const total = el.offsetHeight - window.innerHeight;
+            const raw = total > 0 ? -el.getBoundingClientRect().top / total : 0;
+            setProgress(Math.min(1, Math.max(0, raw)));
+        };
+        const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+        update();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onScroll);
+            if (frame) cancelAnimationFrame(frame);
+        };
+    }, [outerRef]);
+
+    // Keep the active tab visible when the tab strip scrolls sideways (phones)
+    useEffect(() => {
+        const tab = tabRefs.current[active];
+        const strip = tab?.parentElement;
+        if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+        strip.scrollTo({ left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
+    }, [active]);
+
+    const handleKey = (e, i) => {
+        let next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = i === count - 1 ? 0 : i + 1;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = i === 0 ? count - 1 : i - 1;
+        if (next === null) return;
+        e.preventDefault();
+        scrollToStep(outerRef.current, next, count);
+        tabRefs.current[next]?.focus();
     };
 
     return (
-        <>
-            <ConfiguratorModal
-                isOpen={configOpen}
-                onClose={() => setConfigOpen(false)}
-                initialModel={selectedModel}
-            />
+        <section
+            className="am-show"
+            id="showcase"
+            ref={outerRef}
+            style={{ height: `${100 + (count - 1) * STEP_VH}vh` }}
+        >
+            <div className={`am-show-sticky ${robot.family === 'Bellman' ? 'is-bellman' : ''}`}>
+                <div className="hm-wrap am-show-wrap">
+                    <div className="am-show-bar">
+                        <div className="am-show-title">
+                            <h2>{series.title}</h2>
+                            <p>{series.lede}</p>
+                        </div>
+                        <div className="am-tabs" role="tablist" aria-label="Robots">
+                            {ALL_ROBOTS.map((r, i) => {
+                                const fill = i < active ? 1 : i === active ? progress * count - active : 0;
+                                return (
+                                    <button
+                                        key={r.id}
+                                        ref={(el) => { tabRefs.current[i] = el; }}
+                                        id={`tab-${r.id}`}
+                                        type="button"
+                                        role="tab"
+                                        className="am-tab"
+                                        style={{ '--fill': fill }}
+                                        aria-selected={i === active}
+                                        aria-controls="robot-panel"
+                                        tabIndex={i === active ? 0 : -1}
+                                        onClick={() => scrollToStep(outerRef.current, i, count)}
+                                        onKeyDown={(e) => handleKey(e, i)}
+                                    >
+                                        {r.fullName}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </div>
 
-            <section className="h-screen w-full relative flex items-center tech-grid pt-20">
-                <div className="max-w-7xl mx-auto px-8 grid lg:grid-cols-2 gap-12 w-full items-center z-10">
-                    {/* Left: Specs & Title */}
-                    <div>
-                        <h1 className="text-6xl md:text-8xl font-bold tracking-tighter mb-6 text-white">Chetak<span className="text-sky-600">.</span></h1>
-                        <p className="text-xl text-slate-400 mb-8 max-w-md border-l-2 border-slate-700 pl-6">
-                            Built to Move Intelligently.
+                    <div className="am-show-main" id="robot-panel" role="tabpanel" aria-labelledby={`tab-${robot.id}`}>
+                        <div className="am-stage">
+                            <div className="am-arch">
+                                {ALL_ROBOTS.map((r, i) => (
+                                    <img
+                                        key={r.id}
+                                        src={r.img}
+                                        alt={i === active ? r.fullName : ''}
+                                        className={i === active ? 'is-active' : i < active ? 'is-past' : ''}
+                                    />
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="am-info" key={robot.id}>
+                            <h3 className="am-name">{robot.fullName}</h3>
+                            <p className="am-for">{robot.tagline}</p>
+
+                            <dl className="am-specs">
+                                {robot.specs.map((sp) => (
+                                    <div key={sp.label}>
+                                        <dt>{sp.label}</dt>
+                                        <dd>{sp.value}</dd>
+                                        <dd className="am-spec-sub">{sp.sub}</dd>
+                                    </div>
+                                ))}
+                            </dl>
+
+                            <ul className="am-features">
+                                {robot.features.map((f) => (
+                                    <li key={f.title}>
+                                        <strong>{f.title}</strong>
+                                        <span>{f.desc}</span>
+                                    </li>
+                                ))}
+                            </ul>
+
+                            <div className="am-buy">
+                                <button type="button" className="hm-btn hm-btn-ink" onClick={() => onQuote(robot.fullName)}>
+                                    Request a quote
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+}
+
+function CompareTable({ onSelect }) {
+    const rows = [
+        ['Carries', (r) => r.specs[0].value],
+        ['Battery', (r) => r.specs[1].value],
+        ['Screen', (r) => r.specs[2].value],
+        ['Best for', (r) => r.tagline],
+    ];
+    return (
+        <div className="am-table-wrap" role="region" aria-label="Robot comparison table" tabIndex={0}>
+            <table className="am-table">
+                <thead>
+                    <tr>
+                        <td />
+                        {ALL_ROBOTS.map((r) => (
+                            <th key={r.id} scope="col">
+                                <button type="button" onClick={() => onSelect(r.id)}>{r.fullName}</button>
+                            </th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody>
+                    {rows.map(([label, get]) => (
+                        <tr key={label}>
+                            <th scope="row">{label}</th>
+                            {ALL_ROBOTS.map((r) => <td key={r.id}>{get(r)}</td>)}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    );
+}
+
+export default function AMR() {
+    const [quote, setQuote] = useState({ open: false, robot: ALL_ROBOTS[1].fullName });
+    const showcaseRef = useRef(null);
+
+    const openQuote = (robot) => setQuote({ open: true, robot: robot || ALL_ROBOTS[1].fullName });
+    const goToRobot = (id) => {
+        const i = ALL_ROBOTS.findIndex((r) => r.id === id);
+        scrollToStep(showcaseRef.current, Math.max(0, i), ALL_ROBOTS.length);
+    };
+
+    return (
+        <div className="hm am">
+            {/* Hero */}
+            <section className="hm-hero am-hero">
+                <div className="hm-wrap hm-hero-grid">
+                    <div className="hm-hero-copy">
+                        <h1>A robot for every corner of your property.</h1>
+                        <p className="hm-lede">
+                            The Steward robots carry food, drinks and room-service orders. The Bellman&rsquo;s Cart robots carry guest luggage. Manage them all with NETRA.
                         </p>
-                        <div className="max-w-xs font-mono text-sm">
-                            <div className="flex gap-4 mb-4">
-                                <div className="flex-1 border border-slate-800 p-4 text-center">
-                                    <div className="text-sky-500 text-xs mb-1">PAYLOAD</div>
-                                    <div className="text-white text-xl">60 KG</div>
-                                </div>
-                                <div className="flex-1 border border-slate-800 p-4 text-center">
-                                    <div className="text-sky-500 text-xs mb-1">RUNTIME</div>
-                                    <div className="text-white text-xl">13 HRS</div>
-                                </div>
-                            </div>
-                            <div className="w-2/3 mx-auto border border-sky-900/50 bg-sky-900/10 p-4 text-center">
-                                <div className="text-sky-500 text-xs mb-1">MAX SPEED</div>
-                                <div className="text-white text-xl">1.0 M/S</div>
-                            </div>
+                        <div className="hm-actions">
+                            <button type="button" className="hm-btn hm-btn-primary" onClick={() => goToRobot(ALL_ROBOTS[0].id)}>See the robots</button>
+                            <button type="button" className="hm-btn hm-btn-ghost" onClick={() => openQuote()}>Request a quote</button>
                         </div>
                     </div>
 
-                    {/* Right: Video Container */}
-                    <div className="h-[400px] lg:h-[500px] w-full relative border border-slate-800 bg-slate-900 group overflow-hidden">
-                        <div className="absolute w-full h-[2px] bg-sky-500 shadow-[0_0_15px_#38bdf8] animate-scan opacity-50 z-20 pointer-events-none"></div>
-                        <video autoPlay loop muted playsInline className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition duration-500">
-                            <source src="https://res.cloudinary.com/dv4ncyc1h/video/upload/v1768869734/Generated_File_January_20_2026_-_5_26AM_lsvpup.mp4" type="video/mp4" />
-                        </video>
-                        <div className="absolute bottom-4 left-4 font-mono text-[10px] text-sky-600 z-30">
-                            MODE: AUTONOMOUS<br />Navigation: Running
+                    <div className="am-duo">
+                        <button type="button" className="am-duo-item am-rise-1" onClick={() => goToRobot(STEWARD_LIST[0].id)}>
+                            <div className="am-duo-arch tall">
+                                <img src="/steward-core-md.webp" alt="" width="781" height="1000" fetchPriority="high" decoding="async" />
+                            </div>
+                            <span>The Steward Series</span>
+                        </button>
+                        <button type="button" className="am-duo-item am-rise-2" onClick={() => goToRobot(BELLMAN_LIST[0].id)}>
+                            <div className="am-duo-arch">
+                                <img src="/bellman-prime-md.webp" alt="" width="668" height="1000" fetchPriority="high" decoding="async" />
+                            </div>
+                            <span>The Bellman&rsquo;s Cart Series</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div className="hm-wrap">
+                    <ul className="hm-facts">
+                        <li>
+                            <strong>15 kg to 450 kg</strong>
+                            <span>Carrying range, from food trays to heavy luggage</span>
+                        </li>
+                        <li>
+                            <strong>8 to 22 hours</strong>
+                            <span>Battery per charge across the range</span>
+                        </li>
+                        <li>
+                            <strong>Managed by NETRA</strong>
+                            <span>One platform for every Steward and Bellman robot</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            {/* Pinned showcase: scroll steps through the five robots */}
+            <RobotShowcase outerRef={showcaseRef} onQuote={openQuote} />
+
+            {/* Compare */}
+            <section className="hm-section" id="compare">
+                <div className="hm-wrap">
+                    <h2 className="hm-h2">Compare all five robots.</h2>
+                    <CompareTable onSelect={goToRobot} />
+                </div>
+            </section>
+
+            {/* NETRA */}
+            <section className="hm-section hm-on-ink">
+                <div className="hm-wrap hm-dash-grid">
+                    <div className="hm-dash-copy">
+                        <h2 className="hm-h2">Meet NETRA.</h2>
+                        <p className="hm-lede">
+                            Network Engine for Telemetry and Robotic Administration. NETRA shows your whole team of robots, so a manager always knows what is moving and what is waiting.
+                        </p>
+                        <ul className="hm-checks">
+                            {FLEET_POINTS.map((p) => (
+                                <li key={p}><Check /><span>{p}</span></li>
+                            ))}
+                        </ul>
+                    </div>
+                    <div className="hm-frame">
+                        <img src="/dashboard.webp" alt="NETRA dashboard with a live floor map, task feed and fleet analytics" loading="lazy" />
+                    </div>
+                </div>
+            </section>
+
+            <FAQ items={AMR_FAQ} title="Choosing the right robot." />
+
+            {/* Quote CTA */}
+            <section className="hm-section hm-cta">
+                <div className="hm-wrap hm-cta-grid">
+                    <h2 className="hm-h2">Not sure which robot fits your property?</h2>
+                    <div className="am-cta-side">
+                        <p className="hm-lede">
+                            Tell us about your hotel or restaurant. We will recommend the right robots, send a quote and set up a demo.
+                        </p>
+                        <div className="hm-actions">
+                            <button type="button" className="hm-btn hm-btn-ink" onClick={() => openQuote()}>Request a quote</button>
+                            <Link to="/contact" className="am-btn-outline">Talk to the team</Link>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* EDITIONS */}
-            <section className="min-h-[80vh] border-t border-slate-900 bg-black py-20">
-                <div className="max-w-7xl mx-auto px-8 h-full flex flex-col">
-                    <h2 className="text-3xl font-light mb-12 text-white">Select Edition</h2>
-
-                    <div className="compare-container flex flex-col md:flex-row gap-4 min-h-[600px] w-full">
-                        {/* VECTOR */}
-                        <div className="variant-card border border-slate-800 bg-slate-900/20 p-8 flex flex-col justify-between relative overflow-hidden group">
-                            <div className="z-10">
-                                <div className="text-slate-500 font-mono text-sm mb-2">INTRALOGISTICS</div>
-                                <h3 className="text-4xl font-bold text-white mb-6">Vector</h3>
-                                <div className="space-y-6 font-mono text-sm text-slate-300">
-                                    <div><div className="text-white font-bold mb-1">A-to-B HAULING</div><p className="text-slate-500 text-xs">Takes items from kitchen to table autonomously.</p></div>
-                                    <div><div className="text-white font-bold mb-1">STABILIZED MOTION</div><p className="text-slate-500 text-xs">Smooth acceleration curves for liquids.</p></div>
-                                    <div><div className="text-white font-bold mb-1">DYNAMIC REROUTING</div><p className="text-slate-500 text-xs">Instantly calculates new paths in crowds.</p></div>
-                                </div>
-                            </div>
-                            <div className="z-10 mt-10">
-                                <button onClick={() => openConfigurator('Vector')} className="w-full border border-slate-600 py-4 hover:bg-white hover:text-black transition font-bold font-mono uppercase text-white">
-                                    Build Your Vector
-                                </button>
-                            </div>
-                        </div>
-
-                        {/* TERANAUT */}
-                        <div className="variant-card border border-sky-900/30 bg-sky-900/5 p-8 flex flex-col justify-between relative overflow-hidden group">
-                            <div className="absolute -right-20 -top-20 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
-                            <div className="z-10">
-                                <div className="text-sky-500 font-mono text-sm mb-2">AREA COVERAGE</div>
-                                <h3 className="text-4xl font-bold text-white mb-6">Teranaut</h3>
-                                <div className="space-y-6 font-mono text-sm text-slate-300">
-                                    <div><div className="text-white font-bold mb-1">SYSTEMATIC COVERAGE</div><p className="text-sky-900/80 text-xs group-hover:text-slate-500 transition">Follows rigorous "lawnmower" patterns.</p></div>
-                                    <div><div className="text-white font-bold mb-1">PRECISION EDGE TRACKING</div><p className="text-sky-900/80 text-xs group-hover:text-slate-500 transition">Hugs walls and navigates around pillars.</p></div>
-                                    <div><div className="text-white font-bold mb-1">SCHEDULED AUTONOMY</div><p className="text-sky-900/80 text-xs group-hover:text-slate-500 transition">Runs automatically during night shifts.</p></div>
-                                </div>
-                            </div>
-                            <div className="z-10 mt-10">
-                                <button onClick={() => openConfigurator('Teranaut')} className="w-full bg-sky-600 py-4 hover:bg-sky-500 transition font-bold font-mono text-white shadow-[0_0_20px_rgba(2,132,199,0.3)] uppercase">
-                                    Build Your Teranaut
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </>
+            <EnquiryModal
+                isOpen={quote.open}
+                onClose={() => setQuote((q) => ({ ...q, open: false }))}
+                robots={ALL_ROBOTS}
+                initialRobot={quote.robot}
+            />
+        </div>
     );
 }

@@ -1,0 +1,114 @@
+/* Site footer. Tokens come from .sapiens-root (see sapiens.css). */
+
+.sf {
+  background: var(--ink);
+  color: var(--on-ink);
+  font-family: var(--font-body);
+  border-top: 1px solid var(--line-on-ink);
+}
+.sf-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 88px) clamp(1.25rem, 4vw, 3rem) 1.75rem;
+}
+
+.sf-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  padding-bottom: clamp(36px, 5vw, 64px);
+  border-bottom: 1px solid var(--line-on-ink);
+}
+.sf-statement {
+  margin: 0;
+  max-width: 20ch;
+  font: 700 clamp(1.875rem, 4vw, 3.25rem)/1.05 var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.sf-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink);
+  font: 600 1rem/1 var(--font-body);
+  text-decoration: none;
+  transition: background 180ms ease;
+}
+.sf-cta:hover { background: var(--accent-strong); }
+
+.sf-main {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(32px, 6vw, 96px);
+  padding: clamp(32px, 4vw, 56px) 0;
+}
+.sf-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff;
+  text-decoration: none;
+  font: 700 1.25rem/1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.sf-logo img { height: 30px; width: auto; display: block; }
+.sf-brand p { margin: 1rem 0 0; max-width: 30ch; color: var(--on-ink-muted); line-height: 1.6; }
+
+.sf-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  padding: 0.55rem 1rem 0.55rem 0.85rem;
+  border: 1.5px solid var(--line-on-ink);
+  border-radius: 999px;
+  color: var(--on-ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+.sf-social:hover { border-color: var(--accent); color: var(--accent); background: rgba(245, 176, 46, 0.08); }
+
+.sf-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.sf-cols h2 {
+  margin: 0 0 1rem;
+  font: 600 0.9375rem/1.2 var(--font-body);
+  color: var(--accent);
+}
+.sf-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+.sf-cols a {
+  color: var(--on-ink-muted);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+.sf-cols a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.sf-cols address { font-style: normal; color: var(--on-ink-muted); line-height: 1.6; }
+
+.sf a:focus-visible { outline: 3px solid var(--led); outline-offset: 3px; border-radius: 4px; }
+
+.sf-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-on-ink);
+  color: var(--on-ink-muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 860px) {
+  .sf-main { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .sf-cols { grid-template-columns: 1fr 1fr; }
+  .sf-cols > div:last-child { grid-column: 1 / -1; }
+  .sf-cta { width: 100%; justify-content: center; }
+}

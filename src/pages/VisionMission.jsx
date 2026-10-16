@@ -1,86 +1,124 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import '../styles/home.css';
+import '../styles/pages.css';
 
-const VisionMission = () => {
+const PILLARS = [
+    {
+        title: 'Human-first automation',
+        desc: 'Every system we build is designed to elevate the humans working alongside it, not replace them.',
+    },
+    {
+        title: 'No rebuilding your property',
+        desc: 'Our robots work in your existing space without QR codes, floor modifications or costly retrofitting.',
+    },
+    {
+        title: 'Open integration',
+        desc: 'NETRA, our robot management platform, exposes a full REST API, so our robots fit into your existing software.',
+    },
+];
+
+const ROADMAP = [
+    {
+        year: '2026',
+        status: 'Done',
+        title: 'Altior Studios established',
+        desc: 'We set out to build robots that take the heavy lifting off the people who serve guests and run facilities.',
+    },
+    {
+        year: 'End of 2026',
+        status: 'In progress',
+        title: 'Our first AMR',
+        desc: 'The first autonomous mobile robot from Altior Studios, with intelligent routing and mapping that needs no changes to your property.',
+        current: true,
+    },
+    {
+        year: 'Next',
+        status: 'Planned',
+        title: 'Fleet orchestration with NETRA',
+        desc: 'NETRA, our central control layer, coordinates many robots at once and plugs into existing WMS and ERP systems through its API.',
+    },
+    {
+        year: 'Then',
+        status: 'Planned',
+        title: 'Mobile manipulation',
+        desc: 'Robotic arms on our mobile bases for autonomous picking and handling in unstructured environments, starting with an early-access pilot program.',
+    },
+    {
+        year: 'Later',
+        status: 'Planned',
+        title: 'Facility-wide autonomy',
+        desc: 'Full interoperability across different robotics platforms, making Altior Studios the standard operating system for how things move through a facility.',
+    },
+];
+
+export default function VisionMission() {
     return (
-        <main className="w-full flex flex-col items-center relative z-10 pt-32 pb-20">
-
-            {/* Header */}
-            <div className="max-w-7xl mx-auto px-8 w-full mb-20">
-                <div
-                    className="inline-flex items-center gap-2 border border-slate-700 bg-slate-800/50 px-3 py-1 mb-8 rounded-sm">
-                    <span className="w-2 h-2 bg-slate-400 rounded-full"></span>
-                    <span className="font-mono text-slate-400 text-xs tracking-widest">ABOUT US</span>
-                </div>
-                <h1 className="text-6xl md:text-8xl font-bold tracking-tighter mb-8 text-white">
-                    Vision &<br />Mission<span className="text-sky-600">.</span>
-                </h1>
-            </div>
-
-            {/* Manifesto */}
-            <div className="max-w-7xl mx-auto px-8 w-full grid grid-cols-1 md:grid-cols-2 gap-16 mb-32">
-                <div className="text-xl md:text-2xl leading-relaxed text-slate-300 font-light">
-                    <p className="mb-8">
-                        We believe that by liberating humanity from labor, we unlock the true potential of our species. The
-                        mundane, the dangerous, and the repetitive are tasks for silicon, not soul.
-                    </p>
-                    <p>
-                        Altior Sapiens Studio exists to bridge the gap between biological intent and mechanical action. We
-                        are building the nervous system of the automated world.
+        <div className="hm">
+            <section className="pg-hero">
+                <div className="hm-wrap">
+                    <h1>Elevating human potential through autonomy.</h1>
+                    <p className="hm-lede">
+                        We build the robotics infrastructure that connects what a business intends to happen with what physically happens on its floors.
                     </p>
                 </div>
-                <div className="border-l border-slate-800 pl-8 md:pl-12 flex flex-col justify-center">
-                    <div className="text-sky-500 font-mono text-sm mb-4">CORE DIRECTIVE</div>
-                    <blockquote className="text-4xl font-bold text-white italic">
-                        "Elevate the Sapiens."
-                    </blockquote>
-                </div>
-            </div>
+            </section>
 
-            {/* Timeline */}
-            <div className="w-full bg-zinc-900 border-t border-slate-800 py-32">
-                <div className="max-w-7xl mx-auto px-8 w-full">
-                    <h2 className="text-3xl font-light text-white mb-16">The Roadmap</h2>
-
-                    <div className="relative border-l border-sky-900 ml-4 md:ml-0 space-y-16">
-
-                        {/* Item 1 */}
-                        <div className="relative pl-12 md:pl-24">
-                            <div
-                                className="absolute -left-[5px] top-2 w-3 h-3 bg-sky-500 rounded-full shadow-[0_0_10px_rgba(14,165,233,0.5)]">
-                            </div>
-                            <div className="font-mono text-sky-500 text-sm mb-2">2023 [COMPLETED]</div>
-                            <h3 className="text-2xl font-bold text-white mb-2">The AMR Genesis</h3>
-                            <p className="text-slate-400 max-w-xl">Launch of our first autonomous mobile robots with swarm
-                                intelligence. Zero-infrastructure deployment achieved.</p>
-                        </div>
-
-                        {/* Item 2 */}
-                        <div className="relative pl-12 md:pl-24">
-                            <div
-                                className="absolute -left-[5px] top-2 w-3 h-3 bg-sky-500 rounded-full shadow-[0_0_10px_rgba(14,165,233,0.5)]">
-                            </div>
-                            <div className="font-mono text-sky-500 text-sm mb-2">2024 [CURRENT]</div>
-                            <h3 className="text-2xl font-bold text-white mb-2">Fleet Orchestration</h3>
-                            <p className="text-slate-400 max-w-xl">Release of the centralized neural interface. Enabling
-                                cross-vendor robot collaboration and unified API control.</p>
-                        </div>
-
-                        {/* Item 3 */}
-                        <div className="relative pl-12 md:pl-24 opacity-50">
-                            <div className="absolute -left-[5px] top-2 w-3 h-3 bg-slate-700 rounded-full"></div>
-                            <div className="font-mono text-slate-500 text-sm mb-2">2026 [PLANNED]</div>
-                            <h3 className="text-2xl font-bold text-white mb-2">Humanoid Integration</h3>
-                            <p className="text-slate-400 max-w-xl">General-purpose bipedal androids for unstructured
-                                environments. Early access pilot program initiates.</p>
-                        </div>
-
+            <section className="hm-section">
+                <div className="hm-wrap pg-split">
+                    <h2 className="hm-h2">Machines for the heavy lifting. People for the rest.</h2>
+                    <div className="pg-prose">
+                        <p>
+                            By automating the repetitive and physically demanding tasks of industry, we unlock the true potential of the human workforce. Moving things from place to place is a job for machines, which lets people focus on strategy, oversight and care.
+                        </p>
+                        <p>
+                            Altior Studios exists to bridge the gap between operational intent and physical execution. We are building the foundational robotics infrastructure for the modern, automated facility.
+                        </p>
                     </div>
-
                 </div>
-            </div>
+            </section>
 
-        </main>
+            <section className="hm-section hm-on-marble-2">
+                <div className="hm-wrap">
+                    <h2 className="hm-h2">Principles we build on.</h2>
+                    <ul className="pg-rows" style={{ marginTop: 'clamp(28px, 4vw, 48px)' }}>
+                        {PILLARS.map((p) => (
+                            <li key={p.title}>
+                                <h3>{p.title}</h3>
+                                <p>{p.desc}</p>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </section>
+
+            <section className="hm-section hm-on-ink">
+                <div className="hm-wrap">
+                    <h2 className="hm-h2">Where we are and where we are going.</h2>
+                    <ol className="pg-timeline" style={{ margin: 'clamp(28px, 4vw, 48px) 0 0', padding: 0, listStyle: 'none' }}>
+                        {ROADMAP.map((r) => (
+                            <li key={r.year} className={r.current ? 'is-current' : ''}>
+                                <div className="pg-year">{r.year}</div>
+                                <div>
+                                    <h3>{r.title}</h3>
+                                    <p>{r.desc}</p>
+                                </div>
+                                <span className="pg-chip">{r.status}</span>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            </section>
+
+            <section className="hm-section hm-cta">
+                <div className="hm-wrap hm-cta-grid">
+                    <h2 className="hm-h2">See the robots we have built so far.</h2>
+                    <div className="hm-actions" style={{ alignSelf: 'center' }}>
+                        <Link to="/amr" className="hm-btn hm-btn-ink">Explore the robots</Link>
+                        <Link to="/careers" className="pg-btn-outline">Work with us</Link>
+                    </div>
+                </div>
+            </section>
+        </div>
     );
-};
-
-export default VisionMission;
+}

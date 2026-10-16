@@ -1,106 +1,88 @@
 import React from 'react';
+import '../styles/home.css';
+import '../styles/pages.css';
 
-const Ethics = () => {
+// Headings and tags are the company's own wording. The body text is written to read like a person talking.
+const LAWS = [
+    {
+        n: 'I',
+        title: 'No Harm',
+        desc: 'Our robots will never hurt a person, and they will never stand by while someone is put at risk. That promise is built into our LiDAR reflex loops, so it is part of how the robot reacts, not an option someone can turn off.',
+    },
+    {
+        n: 'II',
+        title: 'Obedience',
+        desc: 'Our robots listen to the people they work with and follow their instructions, unless an instruction would put someone in danger. They only act on commands from verified operators, so the right people stay in charge.',
+    },
+    {
+        n: 'III',
+        title: 'Self-Preservation',
+        desc: 'A robot should look after itself, as long as that never puts a person at risk or goes against an operator’s instruction. We care about this because a robot built to last keeps serving people for years.',
+    },
+];
+
+const IMPERATIVES = [
+    {
+        tag: '01 LIBERATION',
+        title: 'Liberation of Potential',
+        desc: 'The human mind is made for creativity, empathy and big-picture thinking, not for doing the same task over and over. When machines take on the repetitive work, people are free to follow what they care about most.',
+    },
+    {
+        tag: '02 SANCTITY',
+        title: 'Sanctity of Life',
+        desc: 'Nobody should have to risk their safety to earn a living. We send machines into the fire, the cold and the dark, so that people can stay safe.',
+    },
+    {
+        tag: '03 ABUNDANCE',
+        title: 'Eradication of Scarcity',
+        desc: 'As robot labor gets cheaper, goods and services become cheaper and easier for everyone to reach. We see that as a first step towards a future where nobody goes without.',
+    },
+    {
+        tag: '04 DIGNITY',
+        title: 'End of Servitude',
+        desc: 'For most of history, society has depended on some people serving others. We are building a new kind of helper, made of metal and code, to serve everyone equally, so that no person has to live in servitude again.',
+    },
+];
+
+export default function Ethics() {
     return (
-        <main className="w-full flex flex-col items-center relative z-10 pt-32 pb-20">
-
-            {/* Header */}
-            <div className="max-w-7xl mx-auto px-8 w-full mb-20 text-center">
-                <div
-                    className="inline-flex items-center gap-2 border border-slate-700 bg-slate-800/50 px-3 py-1 mb-8 rounded-sm">
-                    <span className="w-2 h-2 bg-slate-400 rounded-full"></span>
-                    <span className="font-mono text-slate-400 text-xs tracking-widest">PRINCIPLES</span>
+        <div className="hm">
+            <section className="pg-hero">
+                <div className="hm-wrap">
+                    <p className="ethics-kicker">Principles</p>
+                    <h1>Ethics &amp; Safety.</h1>
+                    <p className="hm-lede">Power requires control. We embed safety into the silicon itself.</p>
                 </div>
-                <h1 className="text-6xl md:text-8xl font-bold tracking-tighter mb-8 text-white">
-                    Ethics & Safety<span className="text-sky-600">.</span>
-                </h1>
-                <p className="text-slate-400 text-xl font-light leading-relaxed max-w-2xl mx-auto">
-                    Power requires control. We embed safety into the silicon itself.
-                </p>
-            </div>
+            </section>
 
-            {/* The Laws */}
-            <div className="max-w-5xl mx-auto px-8 w-full grid grid-cols-1 md:grid-cols-3 gap-8 mb-32">
-
-                <div className="bg-zinc-900 border border-slate-800 p-8 flex flex-col items-center text-center">
-                    <div className="text-6xl font-black text-slate-800 mb-4">I</div>
-                    <h3 className="text-white font-bold mb-4">No Harm</h3>
-                    <p className="text-slate-400 text-sm">
-                        A robot may not injure a human being or, through inaction, allow a human being to come to harm. This
-                        is hard-coded into our LIDAR reflex loops.
-                    </p>
+            <section className="hm-section">
+                <div className="hm-wrap">
+                    <ol className="pg-layers" style={{ margin: 0, padding: 0, listStyle: 'none' }}>
+                        {LAWS.map((l) => (
+                            <li key={l.n}>
+                                <div className="pg-numeral" aria-hidden="true">{l.n}</div>
+                                <h2>{l.title}</h2>
+                                <p>{l.desc}</p>
+                            </li>
+                        ))}
+                    </ol>
                 </div>
+            </section>
 
-                <div className="bg-zinc-900 border border-slate-800 p-8 flex flex-col items-center text-center">
-                    <div className="text-6xl font-black text-slate-800 mb-4">II</div>
-                    <h3 className="text-white font-bold mb-4">Obedience</h3>
-                    <p className="text-slate-400 text-sm">
-                        A robot must obey orders given it by human beings except where such orders would conflict with the
-                        First Law. We prioritize verified operator tokens.
-                    </p>
-                </div>
-
-                <div className="bg-zinc-900 border border-slate-800 p-8 flex flex-col items-center text-center">
-                    <div className="text-6xl font-black text-slate-800 mb-4">III</div>
-                    <h3 className="text-white font-bold mb-4">Self-Preservation</h3>
-                    <p className="text-slate-400 text-sm">
-                        A robot must protect its own existence as long as such protection does not conflict with the First
-                        or Second Law. Asset longevity is key.
-                    </p>
-                </div>
-
-            </div>
-
-            {/* The Moral Imperative */}
-            <div className="max-w-7xl mx-auto px-8 w-full">
-                <h2 className="text-3xl font-light text-white mb-12 border-b border-slate-800 pb-6">The Moral Imperative</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-                    {/* Liberation */}
-                    <div className="p-8 border border-slate-800 bg-zinc-900/40 hover:border-sky-600 transition group">
-                        <div className="text-sky-500 font-mono text-xs mb-4">01 // LIBERATION</div>
-                        <h3 className="text-2xl font-bold text-white mb-4">Liberation of Potential</h3>
-                        <p className="text-slate-400 leading-relaxed">
-                            The human mind is a vessel for creativity, empathy, and strategic thought—not a mechanism for repetition.
-                            By delegating menial labor to machines, we free humanity to pursue its highest calling.
-                        </p>
+            <section className="hm-section hm-on-ink">
+                <div className="hm-wrap">
+                    <h2 className="hm-h2">The Moral Imperative</h2>
+                    <div className="pg-grid2 ethics-imperatives">
+                        {IMPERATIVES.map((m) => (
+                            <div key={m.title}>
+                                <div className="ethics-tag">{m.tag}</div>
+                                <h3>{m.title}</h3>
+                                <p>{m.desc}</p>
+                            </div>
+                        ))}
                     </div>
-
-                    {/* Sanctity */}
-                    <div className="p-8 border border-slate-800 bg-zinc-900/40 hover:border-sky-600 transition group">
-                        <div className="text-sky-500 font-mono text-xs mb-4">02 // SANCTITY</div>
-                        <h3 className="text-2xl font-bold text-white mb-4">Sanctity of Life</h3>
-                        <p className="text-slate-400 leading-relaxed">
-                            No human should risk their physical safety for a paycheck.
-                            We send silicon into the fire, the cold, and the dark so that flesh and blood may remain safe.
-                        </p>
-                    </div>
-
-                    {/* Scarcity */}
-                    <div className="p-8 border border-slate-800 bg-zinc-900/40 hover:border-sky-600 transition group">
-                        <div className="text-sky-500 font-mono text-xs mb-4">03 // ABUNDANCE</div>
-                        <h3 className="text-2xl font-bold text-white mb-4">Eradication of Scarcity</h3>
-                        <p className="text-slate-400 leading-relaxed">
-                            Robotic labor has a marginal cost that approaches zero.
-                            This efficiency enables the democratization of goods and services, paving the way for a post-scarcity civilization.
-                        </p>
-                    </div>
-
-                    {/* Servitude */}
-                    <div className="p-8 border border-slate-800 bg-zinc-900/40 hover:border-sky-600 transition group">
-                        <div className="text-sky-500 font-mono text-xs mb-4">04 // DIGNITY</div>
-                        <h3 className="text-2xl font-bold text-white mb-4">End of Servitude</h3>
-                        <p className="text-slate-400 leading-relaxed">
-                            Historically, society has relied on a class of humans to serve others.
-                            We are building a new class of servants—made of metal and code—to serve us all equally, ending the era of human servitude.
-                        </p>
-                    </div>
-
                 </div>
-            </div>
-
-        </main>
+            </section>
+        </div>
     );
-};
-
-export default Ethics;
+}

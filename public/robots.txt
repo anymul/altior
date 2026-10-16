@@ -1,0 +1,25 @@
+# Altior Studios: everything public is open to search engines and AI assistants.
+User-agent: *
+Allow: /
+Disallow: /coming-soon
+
+# AI search and assistant crawlers (named so the policy is explicit)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+Sitemap: https://thealtiorstudio.com/sitemap.xml
